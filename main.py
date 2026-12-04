@@ -13,15 +13,21 @@ EXCUSE = (
 )
 
 
+def write_entry() -> str:
+    """Write the excuse to the first writable output path; return the path."""
+    for path in ("/output/entry.txt", "./output/entry.txt"):
+        try:
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(EXCUSE)
+            return path
+        except OSError:
+            continue
+    raise OSError("no writable output path found")
+
+
 def main() -> None:
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-    except OSError:
-        os.makedirs("./output", exist_ok=True)
-        path = "./output/entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(EXCUSE)
+    write_entry()
     print(EXCUSE)
 
 
